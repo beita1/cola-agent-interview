@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ColaOS Agent 工程师面试题</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #FAFAFA;
+    color: #1A1A1A;
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    padding: 48px;
+  }
+  .header {
+    border-bottom: 2px solid #F1752D;
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1A1A1A;
+    margin-bottom: 8px;
+  }
+  .header .meta {
+    font-size: 14px;
+    color: #888;
+  }
+  .header .meta span {
+    display: inline-block;
+    margin-right: 16px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1A1A1A;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 3px solid #F1752D;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  p {
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #333;
+  }
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 16px;
+  }
+  li {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #444;
+  }
+  .scenario {
+    background: #FFF8F4;
+    border: 1px solid #FFE0CC;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .scenario p {
+    color: #333;
+    font-style: italic;
+    margin: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  th {
+    background: #F9F9F9;
+    text-align: left;
+    padding: 12px;
+    font-weight: 600;
+    border-bottom: 2px solid #eee;
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #444;
+  }
+  .tag {
+    display: inline-block;
+    background: #FFF0E8;
+    color: #F1752D;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+  .deliverable {
+    background: #F7F7F7;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .deliverable h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  .timeline {
+    display: flex;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .timeline-item {
+    flex: 1;
+    background: #F9F9F9;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .timeline-item .day {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F1752D;
+  }
+  .timeline-item .label {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+  }
+  .footer {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #eee;
+    font-size: 13px;
+    color: #999;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Cola 智能日程协调 Agent</h1>
+    <div class="meta">
+      <span>📋 Agent 工程师面试题</span>
+      <span>⏱️ 预计用时 1~3 天</span>
+      <span>🏢 ColaOS</span>
+    </div>
+  </div>
+
+  <h2>背景</h2>
+  <p>Cola 用户经常需要处理跨时区、多人的日程协调。比如用户说：</p>
+  <div class="scenario">
+    <p>"帮我约一下下周和 A、B 两个人的会议，A 在旧金山，B 在东京，我在北京，找一个大家都方便的时间。"</p>
+  </div>
+  <p>请设计并实现一个日程协调 Agent，完成从用户发起请求到最终确认会议的完整链路。</p>
+
+  <h2>时间安排</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="day">Day 1</div>
+      <div class="label">产品设计文档</div>
+    </div>
+    <div class="timeline-item">
+      <div class="day">Day 2-3</div>
+      <div class="label">技术实现 + 设计说明</div>
+    </div>
+  </div>
+
+  <h2>任务一：产品设计</h2>
+  <p><span class="tag">Day 1</span> 输出一份产品设计文档，覆盖以下内容：</p>
+  <ul>
+    <li><strong>交互流程</strong>：用户从发起请求到最终确认的完整链路</li>
+    <li><strong>模糊意图处理</strong>："下周找个时间"、"尽量上午"、"避开周三" 等模糊表达如何解析</li>
+    <li><strong>失败路径</strong>：没有共同空闲时间时怎么办？用户反悔怎么办？</li>
+    <li><strong>判断边界</strong>：Agent 在每一步需要做的判断——什么时候该问用户，什么时候该自己决定</li>
+  </ul>
+
+  <h2>任务二：技术实现</h2>
+  <p><span class="tag">Day 2-3</span> 实现一个可运行的 Agent，能完成以下流程：</p>
+  <ol>
+    <li>解析用户自然语言输入，提取参与人、时间偏好、约束条件</li>
+    <li>模拟查询多人日历（可 mock 数据）</li>
+    <li>执行冲突检测与时间推荐算法</li>
+    <li>处理多轮对话：用户追加约束、修改人选、拒绝推荐后重新推荐</li>
+  </ol>
+
+  <h3>技术要求</h3>
+  <p>技术栈不限，但需要体现：</p>
+  <ul>
+    <li><strong>状态管理</strong>：对话上下文如何持久化</li>
+    <li><strong>工具调用设计</strong>：Tool schema 怎么定义、怎么路由</li>
+    <li><strong>错误恢复</strong>：某个 tool call 失败了怎么办</li>
+  </ul>
+
+  <h2>任务三：设计说明</h2>
+  <p><span class="tag">Day 3</span> 交付时附带一份简短的设计说明，回答以下两个问题：</p>
+  <ol>
+    <li>你在实现过程中遇到的最难的决策是什么？你怎么选的？</li>
+    <li>如果给你一个月时间把这个做成生产级，你会优先解决什么问题？</li>
+  </ol>
+
+  <h2>评估维度</h2>
+  <table>
+    <thead>
+      <tr><th>维度</th><th>权重</th><th>看什么</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>产品判断力</td><td>30%</td><td>对"什么时候该问用户、什么时候该自己拍"的判断</td></tr>
+      <tr><td>工程落地</td><td>40%</td><td>代码能跑、状态管理清晰、工具调用规范</td></tr>
+      <tr><td>系统思维</td><td>20%</td><td>对失败路径、边界 case 的覆盖</td></tr>
+      <tr><td>表达清晰度</td><td>10%</td><td>文档能让人一遍读懂</td></tr>
+    </tbody>
+  </table>
+
+  <div class="deliverable">
+    <h4>交付物清单</h4>
+    <ul>
+      <li>产品设计文档（PDF / Markdown / Notion 均可）</li>
+      <li>可运行的代码仓库（GitHub 链接或压缩包）</li>
+      <li>设计说明文档</li>
+      <li>简要的 README，说明如何运行</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>ColaOS · 期待你的答卷</p>
+  </div>
+</div>
+</body>
+</html>
